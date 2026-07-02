@@ -15,6 +15,8 @@
  * replacing that with a real backend call (Laravel/Firebase) only
  * requires changing that one function.
  */
+import { Ionicons } from "@expo/vector-icons";
+import { router } from "expo-router";
 import React, {
   useCallback,
   useEffect,
@@ -34,22 +36,20 @@ import {
   TextInput,
   View,
 } from "react-native";
-import { SafeAreaView } from "react-native-safe-area-context";
-import { router } from "expo-router";
-import { Ionicons } from "@expo/vector-icons";
 import Animated, {
+  Easing as ReanimatedEasing,
   useAnimatedStyle,
   useSharedValue,
   withDelay,
   withSpring,
   withTiming,
-  Easing as ReanimatedEasing,
 } from "react-native-reanimated";
+import { SafeAreaView } from "react-native-safe-area-context";
 
-import { useTheme } from "@/hooks/useTheme";
-import { BottomTabBar } from "@/components/BottomTabBar";
 import { AnimatedToast, AnimatedToastRef } from "@/components/AnimatedToast";
+import { BottomTabBar } from "@/components/BottomTabBar";
 import { StaticMap } from "@/components/StaticMap";
+import { useTheme } from "@/hooks/useTheme";
 import {
   BusinessType,
   DistributorApplication,
@@ -131,10 +131,15 @@ export default function ContactsScreen() {
     const easing = ReanimatedEasing.out(ReanimatedEasing.cubic);
     headerOpacity.value = withTiming(1, { duration: 380 });
     heroOpacity.value = withDelay(100, withTiming(1, { duration: 480 }));
-    heroTranslateY.value = withDelay(100, withTiming(0, { duration: 480, easing }));
+    heroTranslateY.value = withDelay(
+      100,
+      withTiming(0, { duration: 480, easing }),
+    );
   }, []);
 
-  const headerStyle = useAnimatedStyle(() => ({ opacity: headerOpacity.value }));
+  const headerStyle = useAnimatedStyle(() => ({
+    opacity: headerOpacity.value,
+  }));
   const heroStyle = useAnimatedStyle(() => ({
     opacity: heroOpacity.value,
     transform: [{ translateY: heroTranslateY.value }],
@@ -174,25 +179,50 @@ export default function ContactsScreen() {
   }, []);
 
   return (
-    <SafeAreaView style={[styles.root, { backgroundColor: colors.white }]} edges={["top"]}>
+    <SafeAreaView
+      style={[styles.root, { backgroundColor: colors.white }]}
+      edges={["top"]}
+    >
       <Animated.View style={[styles.header, headerStyle]}>
-        <Pressable onPress={handleBack} style={styles.backButton} accessibilityLabel="Back">
+        <Pressable
+          onPress={handleBack}
+          style={styles.backButton}
+          accessibilityLabel="Back"
+        >
           <Ionicons name="chevron-back" size={22} color={colors.darkText} />
-          <Text style={[styles.backLabel, { color: colors.darkText }]}>Back</Text>
+          <Text style={[styles.backLabel, { color: colors.darkText }]}>
+            Back
+          </Text>
         </Pressable>
-        <Text style={[styles.headerTitle, { color: colors.darkText }]}>Become a Distributor</Text>
+        <Text style={[styles.headerTitle, { color: colors.darkText }]}>
+          Become a Distributor
+        </Text>
         <Pressable
           onPress={handleNotifications}
-          style={[styles.iconButton, { backgroundColor: colors.inputBackground }]}
+          style={[
+            styles.iconButton,
+            { backgroundColor: colors.inputBackground },
+          ]}
           accessibilityLabel="Notifications"
         >
-          <Ionicons name="notifications-outline" size={18} color={colors.darkText} />
+          <Ionicons
+            name="notifications-outline"
+            size={18}
+            color={colors.darkText}
+          />
         </Pressable>
       </Animated.View>
 
-      <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.scrollContent}>
+      <ScrollView
+        showsVerticalScrollIndicator={false}
+        contentContainerStyle={styles.scrollContent}
+      >
         <Animated.View style={heroStyle}>
-          <HeroCard colors={colors} onApply={handleApply} onTalkToTeam={handleTalkToTeam} />
+          <HeroCard
+            colors={colors}
+            onApply={handleApply}
+            onTalkToTeam={handleTalkToTeam}
+          />
         </Animated.View>
 
         <ContactCards colors={colors} />
@@ -233,10 +263,13 @@ function HeroCard({
     <View style={[styles.heroCard, { backgroundColor: colors.primaryBlue }]}>
       <View style={styles.heroOverlay}>
         <Text style={styles.heroEyebrow}>Distribution Network</Text>
-        <Text style={styles.heroHeading}>Carry the Standard.{"\n"}Build a Business.</Text>
+        <Text style={styles.heroHeading}>
+          Carry the Standard.{"\n"}Build a Business.
+        </Text>
         <Text style={styles.heroParagraph}>
-          Kayora Premium Water is recruiting distributors across Akwa Ibom and neighboring states.
-          Join our growing network and enjoy dependable supply, premium products and business support.
+          Kayora Premium Water is recruiting distributors across Akwa Ibom and
+          neighboring states. Join our growing network and enjoy dependable
+          supply, premium products and business support.
         </Text>
       </View>
 
@@ -300,7 +333,12 @@ function ContactCards({ colors }: { colors: ThemeColors }) {
   return (
     <View style={styles.contactCardsGrid}>
       {cards.map((card, index) => (
-        <ContactInfoCard key={card.id} card={card} index={index} colors={colors} />
+        <ContactInfoCard
+          key={card.id}
+          card={card}
+          index={index}
+          colors={colors}
+        />
       ))}
     </View>
   );
@@ -329,7 +367,10 @@ function ContactInfoCard({
     const easing = ReanimatedEasing.out(ReanimatedEasing.cubic);
     const delay = 200 + index * 80;
     opacity.value = withDelay(delay, withTiming(1, { duration: 380 }));
-    translateY.value = withDelay(delay, withTiming(0, { duration: 380, easing }));
+    translateY.value = withDelay(
+      delay,
+      withTiming(0, { duration: 380, easing }),
+    );
   }, [index]);
 
   const animatedStyle = useAnimatedStyle(() => ({
@@ -339,14 +380,25 @@ function ContactInfoCard({
 
   return (
     <Animated.View
-      style={[styles.contactCard, { backgroundColor: colors.cardBackground, borderColor: colors.border }, animatedStyle]}
+      style={[
+        styles.contactCard,
+        { backgroundColor: colors.cardBackground, borderColor: colors.border },
+        animatedStyle,
+      ]}
     >
-      <View style={[styles.contactCardIcon, { backgroundColor: colors.lightBlue }]}>
+      <View
+        style={[styles.contactCardIcon, { backgroundColor: colors.lightBlue }]}
+      >
         <Ionicons name={card.icon} size={20} color={colors.primaryBlue} />
       </View>
-      <Text style={[styles.contactCardTitle, { color: colors.darkText }]}>{card.title}</Text>
+      <Text style={[styles.contactCardTitle, { color: colors.darkText }]}>
+        {card.title}
+      </Text>
       {card.lines.map((line, i) => (
-        <Text key={i} style={[styles.contactCardLine, { color: colors.grayText }]}>
+        <Text
+          key={i}
+          style={[styles.contactCardLine, { color: colors.grayText }]}
+        >
           {line}
         </Text>
       ))}
@@ -358,10 +410,18 @@ function ContactInfoCard({
 // MapCard
 // ---------------------------------------------------------------------------
 
-function MapCard({ colors, onOpenMaps }: { colors: ThemeColors; onOpenMaps: () => void }) {
+function MapCard({
+  colors,
+  onOpenMaps,
+}: {
+  colors: ThemeColors;
+  onOpenMaps: () => void;
+}) {
   return (
     <View style={[styles.mapCard, { borderColor: colors.border }]}>
-      <Text style={[styles.sectionTitle, { color: colors.darkText }]}>Find Us</Text>
+      <Text style={[styles.sectionTitle, { color: colors.darkText }]}>
+        Find Us
+      </Text>
       <View style={styles.mapWrapper}>
         <StaticMap
           latitude={KAYORA_LAT}
@@ -419,7 +479,10 @@ function FaqItem({
     const easing = ReanimatedEasing.out(ReanimatedEasing.cubic);
     const delay = 100 + index * 60;
     cardOpacity.value = withDelay(delay, withTiming(1, { duration: 360 }));
-    cardTranslateY.value = withDelay(delay, withTiming(0, { duration: 360, easing }));
+    cardTranslateY.value = withDelay(
+      delay,
+      withTiming(0, { duration: 360, easing }),
+    );
   }, [index]);
 
   const toggle = useCallback(() => {
@@ -453,16 +516,24 @@ function FaqItem({
 
   return (
     <Animated.View
-      style={[styles.faqCard, { backgroundColor: colors.cardBackground, borderColor: colors.border }, cardStyle]}
+      style={[
+        styles.faqCard,
+        { backgroundColor: colors.cardBackground, borderColor: colors.border },
+        cardStyle,
+      ]}
     >
       <Pressable onPress={toggle} style={styles.faqQuestion}>
-        <Text style={[styles.faqQuestionText, { color: colors.darkText }]}>{item.question}</Text>
+        <Text style={[styles.faqQuestionText, { color: colors.darkText }]}>
+          {item.question}
+        </Text>
         <Animated.View style={iconStyle}>
           <Ionicons name="chevron-down" size={18} color={colors.primaryBlue} />
         </Animated.View>
       </Pressable>
       <Animated.View style={answerStyle}>
-        <Text style={[styles.faqAnswer, { color: colors.grayText }]}>{item.answer}</Text>
+        <Text style={[styles.faqAnswer, { color: colors.grayText }]}>
+          {item.answer}
+        </Text>
       </Animated.View>
     </Animated.View>
   );
@@ -492,8 +563,10 @@ type FormErrors = Partial<Record<keyof FormValues, string>>;
 function validateForm(values: FormValues): FormErrors {
   const errors: FormErrors = {};
   if (!values.fullName.trim()) errors.fullName = "Full name is required";
-  if (!values.businessName.trim()) errors.businessName = "Business name is required";
-  if (!values.businessType) errors.businessType = "Please select a business type";
+  if (!values.businessName.trim())
+    errors.businessName = "Business name is required";
+  if (!values.businessType)
+    errors.businessType = "Please select a business type";
   if (!values.city.trim()) errors.city = "City is required";
   if (!values.lga.trim()) errors.lga = "LGA is required";
   if (!values.state.trim()) errors.state = "State is required";
@@ -501,7 +574,8 @@ function validateForm(values: FormValues): FormErrors {
   if (phoneError) errors.phone = phoneError;
   const emailError = validateEmail(values.email);
   if (emailError) errors.email = emailError;
-  if (!values.estimatedMonthlyVolume.trim()) errors.estimatedMonthlyVolume = "Please estimate monthly volume";
+  if (!values.estimatedMonthlyVolume.trim())
+    errors.estimatedMonthlyVolume = "Please estimate monthly volume";
   return errors;
 }
 
@@ -616,19 +690,35 @@ function ApplicationModal({
 
   return (
     <Modal visible={visible} animationType="slide" onRequestClose={onClose}>
-      <SafeAreaView style={[styles.modalRoot, { backgroundColor: colors.white }]} edges={["top", "bottom"]}>
-        <View style={[styles.modalHeader, { borderBottomColor: colors.border }]}>
+      <SafeAreaView
+        style={[styles.modalRoot, { backgroundColor: colors.white }]}
+        edges={["top", "bottom"]}
+      >
+        <View
+          style={[styles.modalHeader, { borderBottomColor: colors.border }]}
+        >
           <Pressable onPress={onClose} hitSlop={8}>
             <Ionicons name="close" size={24} color={colors.darkText} />
           </Pressable>
-          <Text style={[styles.modalTitle, { color: colors.darkText }]}>Distributor Application</Text>
+          <Text style={[styles.modalTitle, { color: colors.darkText }]}>
+            Distributor Application
+          </Text>
           <View style={{ width: 24 }} />
         </View>
 
         {showSuccess ? (
           <Animated.View style={[styles.successContainer, successStyle]}>
-            <View style={[styles.successIconCircle, { backgroundColor: colors.success + "1A" }]}>
-              <Ionicons name="checkmark-circle" size={64} color={colors.success} />
+            <View
+              style={[
+                styles.successIconCircle,
+                { backgroundColor: colors.success + "1A" },
+              ]}
+            >
+              <Ionicons
+                name="checkmark-circle"
+                size={64}
+                color={colors.success}
+              />
             </View>
             <Text style={[styles.successTitle, { color: colors.darkText }]}>
               Application Submitted Successfully
@@ -647,7 +737,11 @@ function ApplicationModal({
               contentContainerStyle={styles.modalScrollContent}
               keyboardShouldPersistTaps="handled"
             >
-              <Text style={[styles.formSectionLabel, { color: colors.grayText }]}>Personal Information</Text>
+              <Text
+                style={[styles.formSectionLabel, { color: colors.grayText }]}
+              >
+                Personal Information
+              </Text>
 
               <FormField
                 label="Full Name *"
@@ -666,35 +760,83 @@ function ApplicationModal({
                 colors={colors}
               />
 
-              <Text style={[styles.fieldLabel, { color: colors.grayText }]}>Business Type *</Text>
+              <Text style={[styles.fieldLabel, { color: colors.grayText }]}>
+                Business Type *
+              </Text>
               <Pressable
                 onPress={() => setShowTypeDropdown(true)}
                 style={[
                   styles.dropdownTrigger,
-                  { backgroundColor: colors.inputBackground, borderColor: visibleErrors.businessType ? colors.error : colors.border },
+                  {
+                    backgroundColor: colors.inputBackground,
+                    borderColor: visibleErrors.businessType
+                      ? colors.error
+                      : colors.border,
+                  },
                 ]}
               >
-                <Text style={[styles.dropdownTriggerText, { color: form.businessType ? colors.darkText : colors.placeholder }]}>
+                <Text
+                  style={[
+                    styles.dropdownTriggerText,
+                    {
+                      color: form.businessType
+                        ? colors.darkText
+                        : colors.placeholder,
+                    },
+                  ]}
+                >
                   {form.businessType || "Select business type"}
                 </Text>
-                <Ionicons name="chevron-down" size={16} color={colors.grayText} />
+                <Ionicons
+                  name="chevron-down"
+                  size={16}
+                  color={colors.grayText}
+                />
               </Pressable>
               {visibleErrors.businessType && (
-                <Text style={[styles.errorText, { color: colors.error }]}>{visibleErrors.businessType}</Text>
+                <Text style={[styles.errorText, { color: colors.error }]}>
+                  {visibleErrors.businessType}
+                </Text>
               )}
 
-              <Modal visible={showTypeDropdown} transparent animationType="fade">
-                <Pressable style={styles.dropdownOverlay} onPress={() => setShowTypeDropdown(false)}>
-                  <View style={[styles.dropdownList, { backgroundColor: colors.white }]}>
+              <Modal
+                visible={showTypeDropdown}
+                transparent
+                animationType="fade"
+              >
+                <Pressable
+                  style={styles.dropdownOverlay}
+                  onPress={() => setShowTypeDropdown(false)}
+                >
+                  <View
+                    style={[
+                      styles.dropdownList,
+                      { backgroundColor: colors.white },
+                    ]}
+                  >
                     {BUSINESS_TYPES.map((type) => (
                       <Pressable
                         key={type}
                         onPress={() => handleSelectType(type)}
-                        style={[styles.dropdownItem, { borderBottomColor: colors.border }]}
+                        style={[
+                          styles.dropdownItem,
+                          { borderBottomColor: colors.border },
+                        ]}
                       >
-                        <Text style={[styles.dropdownItemText, { color: colors.darkText }]}>{type}</Text>
+                        <Text
+                          style={[
+                            styles.dropdownItemText,
+                            { color: colors.darkText },
+                          ]}
+                        >
+                          {type}
+                        </Text>
                         {form.businessType === type && (
-                          <Ionicons name="checkmark" size={16} color={colors.primaryBlue} />
+                          <Ionicons
+                            name="checkmark"
+                            size={16}
+                            color={colors.primaryBlue}
+                          />
                         )}
                       </Pressable>
                     ))}
@@ -702,7 +844,14 @@ function ApplicationModal({
                 </Pressable>
               </Modal>
 
-              <Text style={[styles.formSectionLabel, { color: colors.grayText, marginTop: 16 }]}>Location</Text>
+              <Text
+                style={[
+                  styles.formSectionLabel,
+                  { color: colors.grayText, marginTop: 16 },
+                ]}
+              >
+                Location
+              </Text>
               <FormField
                 label="City *"
                 value={form.city}
@@ -728,7 +877,14 @@ function ApplicationModal({
                 colors={colors}
               />
 
-              <Text style={[styles.formSectionLabel, { color: colors.grayText, marginTop: 16 }]}>Contact Details</Text>
+              <Text
+                style={[
+                  styles.formSectionLabel,
+                  { color: colors.grayText, marginTop: 16 },
+                ]}
+              >
+                Contact Details
+              </Text>
               <FormField
                 label="Phone *"
                 value={form.phone}
@@ -757,7 +913,14 @@ function ApplicationModal({
                 colors={colors}
               />
 
-              <Text style={[styles.formSectionLabel, { color: colors.grayText, marginTop: 16 }]}>Business Details</Text>
+              <Text
+                style={[
+                  styles.formSectionLabel,
+                  { color: colors.grayText, marginTop: 16 },
+                ]}
+              >
+                Business Details
+              </Text>
               <FormField
                 label="Estimated Monthly Volume *"
                 value={form.estimatedMonthlyVolume}
@@ -775,7 +938,9 @@ function ApplicationModal({
                 colors={colors}
               />
 
-              <Text style={[styles.fieldLabel, { color: colors.grayText }]}>Anything Else (Optional)</Text>
+              <Text style={[styles.fieldLabel, { color: colors.grayText }]}>
+                Anything Else (Optional)
+              </Text>
               <TextInput
                 value={form.additionalInfo}
                 onChangeText={(v) => handleChange("additionalInfo", v)}
@@ -785,7 +950,11 @@ function ApplicationModal({
                 numberOfLines={4}
                 style={[
                   styles.textArea,
-                  { backgroundColor: colors.inputBackground, borderColor: colors.border, color: colors.darkText },
+                  {
+                    backgroundColor: colors.inputBackground,
+                    borderColor: colors.border,
+                    color: colors.darkText,
+                  },
                 ]}
               />
 
@@ -794,7 +963,12 @@ function ApplicationModal({
                 disabled={isSubmitting}
                 style={[
                   styles.submitButton,
-                  { backgroundColor: isValid ? colors.primaryBlue : colors.grayText, opacity: isSubmitting ? 0.7 : 1 },
+                  {
+                    backgroundColor: isValid
+                      ? colors.primaryBlue
+                      : colors.grayText,
+                    opacity: isSubmitting ? 0.7 : 1,
+                  },
                 ]}
               >
                 {isSubmitting ? (
@@ -802,7 +976,9 @@ function ApplicationModal({
                 ) : (
                   <>
                     <Ionicons name="send" size={16} color="#FFFFFF" />
-                    <Text style={styles.submitButtonText}>Submit Application</Text>
+                    <Text style={styles.submitButtonText}>
+                      Submit Application
+                    </Text>
                   </>
                 )}
               </Pressable>
@@ -835,12 +1011,18 @@ function FormField({
 }) {
   const [isFocused, setIsFocused] = useState(false);
 
-  const borderColor = error ? colors.error : isFocused ? colors.primaryBlue : colors.border;
+  const borderColor = error
+    ? colors.error
+    : isFocused
+      ? colors.primaryBlue
+      : colors.border;
   const isValid = !error && value.length > 0;
 
   return (
     <View style={styles.fieldWrapper}>
-      <Text style={[styles.fieldLabel, { color: colors.grayText }]}>{label}</Text>
+      <Text style={[styles.fieldLabel, { color: colors.grayText }]}>
+        {label}
+      </Text>
       <View
         style={[
           styles.inputWrapper,
@@ -859,9 +1041,13 @@ function FormField({
           onBlur={() => setIsFocused(false)}
           style={[styles.fieldInput, { color: colors.darkText }]}
         />
-        {isValid && <Ionicons name="checkmark-circle" size={18} color={colors.success} />}
+        {isValid && (
+          <Ionicons name="checkmark-circle" size={18} color={colors.success} />
+        )}
       </View>
-      {error && <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>}
+      {error && (
+        <Text style={[styles.errorText, { color: colors.error }]}>{error}</Text>
+      )}
     </View>
   );
 }
